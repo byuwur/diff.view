@@ -1,7 +1,7 @@
-import { defineComponent, h, onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
-import { bindView } from "./binding.mjs";
 import type { ComponentPublicInstance, HTMLAttributes } from "vue";
+import { defineComponent, h, onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
 import type { Binding, Instance, ViewProps } from "./binding.mjs";
+import { bindView } from "./binding.mjs";
 
 export type Props = ViewProps & Omit<HTMLAttributes, keyof ViewProps | "innerHTML" | "textContent">;
 
