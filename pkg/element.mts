@@ -14,11 +14,13 @@ export interface ViewElement extends HTMLElement {
   addEventListener(type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions): void;
 }
 
+export const DIFFview = "by-diff-view";
+
 declare global {
-  interface HTMLElementTagNameMap { "by-diff-view": ViewElement; }
+  interface HTMLElementTagNameMap { [DIFFview]: ViewElement; }
 }
 
-export function defineElement(tagName = "by-diff-view"): new () => ViewElement {
+export function defineElement(tagName: string = DIFFview): new () => ViewElement {
   const registry = globalThis.customElements;
   if (!registry) throw new Error("Call defineElement() in a browser with Custom Elements support.");
   const installed = registry.get(tagName);

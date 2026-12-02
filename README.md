@@ -73,12 +73,12 @@ await view.ready;
 
 ```jsx
 import React from "react";
-import DIFFView from "@byuwur/diff.view/react";
+import DIFFview from "@byuwur/diff.view/react";
 import "@byuwur/diff.view/style.css";
 
 export default function App() {
   const value = { oldText: "before", newText: "after" };
-  return <DIFFView value={value} />;
+  return <DIFFview value={value} />;
 }
 ```
 
@@ -92,14 +92,14 @@ export default function App() {
 ```typescript
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import DIFFView from "@byuwur/diff.view/angular";
+import DIFFview from "@byuwur/diff.view/angular";
 import "@byuwur/diff.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [DIFFView],
-  template: '<by-diff-view [value]="value" />'
+  imports: [DIFFview],
+  template: '<DIFFview [value]="value" />'
 })
 class App {
   value = { oldText: "before", newText: "after" };
@@ -117,14 +117,14 @@ bootstrapApplication(App).catch(console.error);
 
 ```vue
 <script setup>
-import DIFFView from "@byuwur/diff.view/vue";
+import DIFFview from "@byuwur/diff.view/vue";
 import "@byuwur/diff.view/style.css";
 
 const value = { oldText: "before", newText: "after" };
 </script>
 
 <template>
-  <DIFFView :value="value" />
+  <DIFFview :value="value" />
 </template>
 ```
 
@@ -137,13 +137,13 @@ const value = { oldText: "before", newText: "after" };
 
 ```svelte
 <script>
-  import DIFFView from "@byuwur/diff.view/svelte";
+  import DIFFview from "@byuwur/diff.view/svelte";
   import "@byuwur/diff.view/style.css";
 
   const value = { oldText: "before", newText: "after" };
 </script>
 
-<DIFFView {value} />
+<DIFFview {value} />
 ```
 
 </details>
@@ -154,12 +154,12 @@ const value = { oldText: "before", newText: "after" };
 `src/App.jsx`
 
 ```jsx
-import DIFFView from "@byuwur/diff.view/solid";
+import DIFFview from "@byuwur/diff.view/solid";
 import "@byuwur/diff.view/style.css";
 
 export default function App() {
   const value = { oldText: "before", newText: "after" };
-  return <DIFFView value={value} />;
+  return <DIFFview value={value} />;
 }
 ```
 
@@ -174,12 +174,12 @@ Use a Preact project with `@preact/preset-vite`, which aliases React to `preact/
 
 ```jsx
 import React from "react";
-import DIFFView from "@byuwur/diff.view/react";
+import DIFFview from "@byuwur/diff.view/react";
 import "@byuwur/diff.view/style.css";
 
 export function App() {
   const value = { oldText: "before", newText: "after" };
-  return <DIFFView value={value} />;
+  return <DIFFview value={value} />;
 }
 
 export default App;
@@ -196,12 +196,12 @@ export default App;
 "use client";
 
 import React from "react";
-import DIFFView from "@byuwur/diff.view/react";
+import DIFFview from "@byuwur/diff.view/react";
 import "@byuwur/diff.view/style.css";
 
 export default function App() {
   const value = { oldText: "before", newText: "after" };
-  return <DIFFView value={value} />;
+  return <DIFFview value={value} />;
 }
 ```
 
@@ -214,14 +214,14 @@ export default function App() {
 
 ```vue
 <script setup>
-import DIFFView from "@byuwur/diff.view/vue";
+import DIFFview from "@byuwur/diff.view/vue";
 import "@byuwur/diff.view/style.css";
 
 const value = { oldText: "before", newText: "after" };
 </script>
 
 <template>
-  <DIFFView :value="value" />
+  <DIFFview :value="value" />
 </template>
 ```
 
@@ -234,13 +234,13 @@ const value = { oldText: "before", newText: "after" };
 
 ```svelte
 <script>
-  import DIFFView from "@byuwur/diff.view/svelte";
+  import DIFFview from "@byuwur/diff.view/svelte";
   import "@byuwur/diff.view/style.css";
 
   const value = { oldText: "before", newText: "after" };
 </script>
 
-<DIFFView {value} />
+<DIFFview {value} />
 ```
 
 </details>
@@ -252,15 +252,16 @@ const value = { oldText: "before", newText: "after" };
 
 ```astro
 ---
+import { DIFFview } from "@byuwur/diff.view/element";
 import "@byuwur/diff.view/style.css";
 ---
 
-<by-diff-view></by-diff-view>
+<DIFFview id="comparison" />
 <script>
   import { defineElement } from "@byuwur/diff.view/element";
-  defineElement();
-  const element = document.querySelector("by-diff-view");
-  if (element) element.value = { oldText: "before", newText: "after" };
+  const DIFFview = defineElement();
+  const comparison = document.getElementById("comparison");
+  if (comparison instanceof DIFFview) comparison.value = { oldText: "before", newText: "after" };
 </script>
 ```
 
@@ -269,14 +270,16 @@ import "@byuwur/diff.view/style.css";
 <details>
 <summary><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@9e5e637a1951c1e27dd06ca7076fb28ced4e8f77/logo/logo_48x48.png" width="18" alt="" /> Web Components</summary>
 
+The native HTML tag is `<by-diff-view>`. `defineElement()` registers it and returns its constructor.
+
 `src/main.js`
 
 ```javascript
 import { defineElement } from "@byuwur/diff.view/element";
 import "@byuwur/diff.view/style.css";
 
-defineElement();
-const element = document.createElement("by-diff-view");
+const DIFFview = defineElement();
+const element = new DIFFview();
 element.value = { oldText: "before", newText: "after" };
 document.body.append(element);
 ```

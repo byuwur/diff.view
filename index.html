@@ -572,66 +572,66 @@ await view.ready;
 import { defineElement } from "@byuwur/diff.view/element";
 import "@byuwur/diff.view/style.css";
 
-defineElement();
-const element = document.createElement("by-diff-view");
+const DIFFview = defineElement();
+const element = new DIFFview();
 element.value = { oldText: "before", newText: "after" };
 document.body.append(element);</textarea
             >
             <textarea id="example-react" data-language="jsx">
 import React from "react";
-import DIFFView from "@byuwur/diff.view/react";
+import DIFFview from "@byuwur/diff.view/react";
 import "@byuwur/diff.view/style.css";
 
 export default function App() {
   const value = { oldText: "before", newText: "after" };
-  return <DIFFView value={value} />;
+  return <DIFFview value={value} />;
 }</textarea
             >
             <textarea id="example-preact" data-language="jsx">
 import React from "react";
-import DIFFView from "@byuwur/diff.view/react";
+import DIFFview from "@byuwur/diff.view/react";
 import "@byuwur/diff.view/style.css";
 
 export function App() {
   const value = { oldText: "before", newText: "after" };
-  return <DIFFView value={value} />;
+  return <DIFFview value={value} />;
 }
 
 export default App;</textarea
             >
             <textarea id="example-vue" data-language="html">
 &lt;script setup>
-import DIFFView from "@byuwur/diff.view/vue";
+import DIFFview from "@byuwur/diff.view/vue";
 import "@byuwur/diff.view/style.css";
 
 const value = { oldText: "before", newText: "after" };
 &lt;/script>
 
 <template>
-  <DIFFView :value="value" />
+  <DIFFview :value="value" />
 </template></textarea
             >
             <textarea id="example-svelte" data-language="html">
 &lt;script>
-  import DIFFView from "@byuwur/diff.view/svelte";
+  import DIFFview from "@byuwur/diff.view/svelte";
   import "@byuwur/diff.view/style.css";
 
   const value = { oldText: "before", newText: "after" };
 &lt;/script>
 
-<DIFFView {value} /></textarea
+<DIFFview {value} /></textarea
             >
             <textarea id="example-angular" data-language="typescript">
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import DIFFView from "@byuwur/diff.view/angular";
+import DIFFview from "@byuwur/diff.view/angular";
 import "@byuwur/diff.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [DIFFView],
-  template: '<by-diff-view [value]="value" />'
+  imports: [DIFFview],
+  template: '<DIFFview [value]="value" />'
 })
 class App {
   value = { oldText: "before", newText: "after" };
@@ -640,37 +640,38 @@ class App {
 bootstrapApplication(App).catch(console.error);</textarea
             >
             <textarea id="example-solid" data-language="jsx">
-import DIFFView from "@byuwur/diff.view/solid";
+import DIFFview from "@byuwur/diff.view/solid";
 import "@byuwur/diff.view/style.css";
 
 export default function App() {
   const value = { oldText: "before", newText: "after" };
-  return <DIFFView value={value} />;
+  return <DIFFview value={value} />;
 }</textarea
             >
             <textarea id="example-next" data-language="jsx">
 "use client";
 
 import React from "react";
-import DIFFView from "@byuwur/diff.view/react";
+import DIFFview from "@byuwur/diff.view/react";
 import "@byuwur/diff.view/style.css";
 
 export default function App() {
   const value = { oldText: "before", newText: "after" };
-  return <DIFFView value={value} />;
+  return <DIFFview value={value} />;
 }</textarea
             >
             <textarea id="example-astro" data-language="html">
 ---
+import { DIFFview } from "@byuwur/diff.view/element";
 import "@byuwur/diff.view/style.css";
 ---
 
-<by-diff-view></by-diff-view>
+<DIFFview id="comparison" />
 &lt;script>
   import { defineElement } from "@byuwur/diff.view/element";
-  defineElement();
-  const element = document.querySelector("by-diff-view");
-  if (element) element.value = { oldText: "before", newText: "after" };
+  const DIFFview = defineElement();
+  const comparison = document.getElementById("comparison");
+  if (comparison instanceof DIFFview) comparison.value = { oldText: "before", newText: "after" };
 &lt;/script></textarea
             >
           </template>
