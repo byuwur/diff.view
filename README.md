@@ -353,6 +353,8 @@ Inline comparisons run as replacement rows approach the viewport. Both views reu
 
 Use `--by-diff-add` and `--by-diff-remove` on `.byDIFFdocument` to customize change colors alongside the shared variables below.
 
+Line backgrounds use the palette’s green addition and red deletion colors at `--by-diff-line-opacity` (default `60%`). Changed characters or words use `--by-diff-inline-opacity` (default `30%`).
+
 ### Shared controls and lifecycle
 
 | Option             | Default     | Behavior                                                                                                                                                   |

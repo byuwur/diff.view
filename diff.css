@@ -40,6 +40,8 @@
 .byDIFFdocument {
   --_view-paper: var(--by-view-document-bg, var(--by-view-bg));
   --_view-surface: var(--by-view-container-bg, var(--by-view-bg));
+  --by-diff-line-opacity: 60%;
+  --by-diff-inline-opacity: 30%;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -176,17 +178,17 @@
 }
 .byDIFFdocument .byDIFFtable[data-view="unified"] .byDIFFinsert,
 .byDIFFdocument td.byDIFFinsert {
-  background: var(--by-diff-add);
+  background: color-mix(in srgb, var(--by-diff-add) var(--by-diff-line-opacity), transparent);
 }
 .byDIFFdocument .byDIFFtable[data-view="unified"] .byDIFFdelete,
 .byDIFFdocument td.byDIFFdelete {
-  background: var(--by-diff-remove);
+  background: color-mix(in srgb, var(--by-diff-remove) var(--by-diff-line-opacity), transparent);
 }
 .byDIFFdocument .byDIFFinsert .byDIFFinline {
-  background: color-mix(in srgb, var(--by-diff-add) 65%, #249749);
+  background: rgb(36 151 73 / var(--by-diff-inline-opacity));
 }
 .byDIFFdocument .byDIFFdelete .byDIFFinline {
-  background: color-mix(in srgb, var(--by-diff-remove) 65%, #dd4050);
+  background: rgb(221 64 80 / var(--by-diff-inline-opacity));
 }
 .byDIFFdocument :is(.byDIFFnoNewline, .byDIFFnewline) {
   display: block;
