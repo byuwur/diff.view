@@ -1,6 +1,6 @@
 # DIFF.view
 
-Compare two strings in a unified or side-by-side view, with line numbers, character-level highlights, and exact source copying.
+Compare two strings in a unified or side-by-side view, with line numbers, word or character highlights, and exact source copying.
 
 ![DIFF.view preview](prev.jpg)
 
@@ -330,7 +330,7 @@ viewer.setOptions({ newLabel: "Revised" });
 
 The engine uses Myers' shortest edit script. Shifted and repeated lines are compared as sequences. Line text is compared separately from its terminator, so adding or removing a final newline changes the empty final line instead of replacing unchanged text. Whitespace options apply to line text. Empty input has zero lines.
 
-In both views, paired replacement lines highlight each run of added or removed characters. For example, changing `price = 120` to `price = 125` highlights the final `0` and `5`. Unpaired lines keep their full-line shading. Highlights follow `ignoreWhitespace` and use grapheme clusters where the browser supports `Intl.Segmenter`, with Unicode code points as the fallback. File parsing and patch application are unsupported.
+Both views highlight changed characters within paired lines by default. Changing `price = 120` to `price = 125` highlights the final `0` and `5`. Call `viewer.setOptions({ highlightWords: true })` to highlight `120` and `125` in full. Unpaired lines keep their full-line shading. Highlights follow `ignoreWhitespace`. Browsers with `Intl.Segmenter` support language-aware word boundaries and whole graphemes. The fallback groups letters, marks, numbers and connector punctuation in word mode and compares Unicode code points in character mode. File parsing and patch application are unsupported.
 
 ### Diff options and limits
 
@@ -338,7 +338,8 @@ In both views, paired replacement lines highlight each run of added or removed c
 | --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `view`                | `"split"` | `"unified"` or `"split"`; invalid values use `"split"`.                                                                                                           |
 | `lineNumbers`         | `true`    | Show old/new line numbers.                                                                                                                                        |
-| `highlightCharacters` | `true`    | Highlight changed characters within paired lines in both views. Set to `false` for line shading only.                                                             |
+| `highlightCharacters` | `true`    | Show inline highlights in both views. Set to `false` for line shading only.                                                                                       |
+| `highlightWords`      | `false`   | Set to `true` to highlight whole words when inline highlights are enabled.                                                                                        |
 | `oldLabel`            | `"Old"`   | Name of the old input. Blank or non-string values restore the default.                                                                                            |
 | `newLabel`            | `"New"`   | Name of the new input. Blank or non-string values restore the default.                                                                                            |
 | `ignoreWhitespace`    | none      | `"trim"` ignores leading/trailing whitespace per line; `"all"` ignores whitespace within lines too. Other values compare exactly. Original line text is retained. |
@@ -348,7 +349,7 @@ Each input is limited to 2 million characters and 20,000 lines, including the em
 
 Trace memory grows quadratically with edit distance within these limits. The viewer yields during comparison and mounts one batch initially; `.diff()`, line splitting, prefix trimming, and individual search steps are synchronous.
 
-Character comparisons run as replacement rows approach the viewport. Both views reuse the result for each pair. Lines over 4,096 UTF-16 code units and replacements that exceed the inline search budget keep their line shading.
+Inline comparisons run as replacement rows approach the viewport. Both views reuse the result for each pair. Lines over 4,096 UTF-16 code units and replacements that exceed the inline search budget keep their line shading.
 
 Use `--by-diff-add` and `--by-diff-remove` on `.byDIFFdocument` to customize change colors alongside the shared variables below.
 

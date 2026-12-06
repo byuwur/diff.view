@@ -22,6 +22,7 @@
   const instances = new WeakMap();
   let nextViewId = 0;
   let graphemeSegmenter;
+  let wordSegmenter;
   // ===== HELPERS =====
   const node = (tag, className = "", text) => {
     const element = document.createElement(tag);
@@ -426,7 +427,7 @@
     });
     return yield* compareSequences(a, b, operation, 1000, 4000000);
   }
-  // Both line edits and character highlights use the same bounded Myers search.
+  // Both line edits and inline highlights use the same bounded Myers search.
   function* compareSequences(a, b, operation, maxEdits, maxWork) {
     let prefix = 0,
       suffix = 0;
@@ -508,7 +509,7 @@
 
   // ===== RENDERING =====
   // Keep source offsets so ignored whitespace and multi-unit characters render verbatim.
-  const lineCharacters = (text, ignoreWhitespace) => {
+  const lineTokens = (text, ignoreWhitespace, highlightWords) => {
     let offset = 0;
     if (ignoreWhitespace === "trim") {
       const trimmed = text.trimStart();
@@ -516,33 +517,43 @@
       text = trimmed.trimEnd();
     }
     let segments = text;
-    if (/[^\x00-\x7f]/.test(text) && global.Intl?.Segmenter) {
+    if (highlightWords) {
+      // ASCII letters, digits, underscores, spaces and hyphens can be split by regex. Use Intl.Segmenter for more complex word boundaries.
+      if (global.Intl?.Segmenter && !/^[\w -]*$/.test(text)) {
+        wordSegmenter ||= new Intl.Segmenter(undefined, { granularity: "word" });
+        segments = wordSegmenter.segment(text);
+      } else {
+        // Group letters, combining marks, numbers and connector punctuation as a word. Keep whitespace runs and individual symbols as separate diff tokens.
+        segments = text.match(/[\p{L}\p{M}\p{N}\p{Pc}]+|\s+|\S/gu) ?? [];
+      }
+    } else if (/[^\x00-\x7f]/.test(text) && global.Intl?.Segmenter) {
+      // Only non-ASCII text needs grapheme segmentation to keep combining marks and joined emoji together.
       graphemeSegmenter ||= new Intl.Segmenter(undefined, { granularity: "grapheme" });
       segments = graphemeSegmenter.segment(text);
     }
-    const characters = [],
+    const tokens = [],
       offsets = [];
     for (const part of segments) {
-      const character = typeof part === "string" ? part : part.segment;
-      if (ignoreWhitespace !== "all" || !/^\s+$/u.test(character)) {
-        characters.push(character);
+      const token = typeof part === "string" ? part : part.segment;
+      if (ignoreWhitespace !== "all" || !/^\s+$/u.test(token)) {
+        tokens.push(token);
         offsets.push(offset);
       }
-      offset += character.length;
+      offset += token.length;
     }
-    return { characters, offsets };
+    return { tokens, offsets };
   };
 
-  const changedRanges = (pair, ignoreWhitespace) => {
+  const changedRanges = (pair, ignoreWhitespace, highlightWords) => {
     const ranges = { delete: [], insert: [] };
     const before = lineText(pair.oldText),
       after = lineText(pair.newText);
     if (Math.max(before.length, after.length) > 4096) return ranges;
-    const old = lineCharacters(before, ignoreWhitespace),
-      next = lineCharacters(after, ignoreWhitespace);
+    const old = lineTokens(before, ignoreWhitespace, highlightWords),
+      next = lineTokens(after, ignoreWhitespace, highlightWords);
     let edits;
     try {
-      edits = finishComparison(compareSequences(old.characters, next.characters, (type) => type, 64, 16384));
+      edits = finishComparison(compareSequences(old.tokens, next.tokens, (type) => type, 64, 16384));
     } catch (error) {
       // Expensive replacements keep their line shading.
       if (error instanceof RangeError) return ranges;
@@ -555,7 +566,7 @@
         const side = type === "delete" ? old : next;
         const index = type === "delete" ? x : y;
         const start = side.offsets[index],
-          end = start + side.characters[index].length;
+          end = start + side.tokens[index].length;
         const previous = ranges[type].at(-1);
         if (previous?.[1] === start) previous[1] = end;
         else ranges[type].push([start, end]);
@@ -690,7 +701,7 @@
 
   function renderViewer(element, oldSource, newSource, options, previous, oldURL, newURL) {
     if ((!oldURL && typeof oldSource !== "string") || (!newURL && typeof newSource !== "string")) throw new TypeError("Diff inputs must be text or source URLs.");
-    options = { view: "split", batchSize: 500, highlightCharacters: true, ...options };
+    options = { view: "split", batchSize: 500, highlightCharacters: true, highlightWords: false, ...options };
     const { lineNumbers = true, viewSelect = false, loadMore = true } = options;
     options.batchSize = positive(options.batchSize, 500, 2000);
     const state = mount(element, options, (shiftPressed) => (shiftPressed ? oldSource : newSource), previous);
@@ -757,7 +768,10 @@
           state.highlights.unobserve(target);
           const edit = rowEdits.get(target);
           const pair = edit.pair ?? edit;
-          pair.ranges ??= changedRanges(pair, options.ignoreWhitespace);
+          if (!pair.ranges || pair.highlightWords !== options.highlightWords) {
+            pair.ranges = changedRanges(pair, options.ignoreWhitespace, options.highlightWords);
+            pair.highlightWords = options.highlightWords;
+          }
           const spans = target.getElementsByClassName("byDIFFtext");
           if (edit.type === "change") {
             highlightRanges(spans[0], pair.ranges.delete);
@@ -900,7 +914,7 @@
       destroy: state.destroy,
       setOptions(changes) {
         if (!state.active) return;
-        const { oldLabel, newLabel, highlightCharacters } = options;
+        const { oldLabel, newLabel, highlightCharacters, highlightWords } = options;
         const redraw = ["view", "lineNumbers", "ignoreWhitespace", "batchSize", "viewSelect", "loadMore"].some((key) => key in changes && changes[key] !== options[key]);
         state.updateControls(options, changes);
         if ("displayContainer" in changes) {
@@ -912,14 +926,13 @@
           return renderViewer(element, oldSource, newSource, options, state, oldURL, newURL).ready;
         }
         if ((options.oldLabel !== oldLabel || options.newLabel !== newLabel) && table.tHead) table.tHead.replaceWith(tableHead());
-        if (options.highlightCharacters !== highlightCharacters) {
+        if (options.highlightCharacters !== highlightCharacters || options.highlightWords !== highlightWords) {
+          state.highlights.disconnect();
+          for (const mark of table.querySelectorAll(".byDIFFinline")) mark.replaceWith(mark.textContent);
           if (options.highlightCharacters) {
             for (const row of table.tBodies[0]?.rows ?? []) {
               if (rowEdits.has(row)) state.highlights.observe(row);
             }
-          } else {
-            state.highlights.disconnect();
-            for (const mark of table.querySelectorAll(".byDIFFinline")) mark.replaceWith(mark.textContent);
           }
         }
       }

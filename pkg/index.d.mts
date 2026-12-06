@@ -69,8 +69,10 @@ export interface Options {
   view?: "unified" | "split";
   /** @default true */
   lineNumbers?: boolean;
-  /** @default true */
+  /** Enable inline highlights within paired lines. @default true */
   highlightCharacters?: boolean;
+  /** Highlight whole words within paired lines. @default false */
+  highlightWords?: boolean;
   /** @default "Old" */
   oldLabel?: string;
   /** @default "New" */

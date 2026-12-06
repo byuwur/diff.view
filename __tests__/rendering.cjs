@@ -202,25 +202,35 @@ test("DIFF library", { timeout: 30000 }, async (t) => {
     assert.ok(await unifiedLabel.locator("span").evaluate((caption) => caption.scrollWidth > caption.clientWidth));
   });
 
-  await t.test("both views mark separate edits and whole graphemes within paired lines", async () => {
+  await t.test("both views mark whole graphemes by default and whole words when enabled", async () => {
     const before = "cost=120; pay=👩‍💻; cafe\u0301\r\nkeep\r\n";
     const after = "cost=125; pay=👩‍🔬; cafe\u0300\nadded line\nkeep\n";
-    await page.evaluate(([old, next]) => byDIFFviewer(root, old, next, { viewSelect: true }).ready, [before, after]);
+    await page.evaluate(
+      ([old, next]) => {
+        window.diff = byDIFFviewer(root, old, next, { viewSelect: true });
+        return diff.ready;
+      },
+      [before, after]
+    );
     for (const view of ["split", "unified"]) {
       await page.locator(`input[value="${view}"]`).evaluate((input) => input.click());
       const old = page.locator(".byDIFFdelete .byDIFFtext").first();
       const next = page.locator(".byDIFFinsert .byDIFFtext").first();
-      await old.locator(".byDIFFinline").first().waitFor();
-      await next.locator(".byDIFFinline").first().waitFor();
-      assert.deepEqual(await old.locator(".byDIFFinline").allTextContents(), ["0", "👩‍💻", "e\u0301"]);
-      assert.deepEqual(await next.locator(".byDIFFinline").allTextContents(), ["5", "👩‍🔬", "e\u0300"]);
+      for (const words of [false, true]) {
+        if (words) await page.evaluate(() => diff.setOptions({ highlightWords: true }));
+        await old.locator(".byDIFFinline").first().waitFor();
+        await next.locator(".byDIFFinline").first().waitFor();
+        assert.deepEqual(await old.locator(".byDIFFinline").allTextContents(), words ? ["120", "👩‍💻", "cafe\u0301"] : ["0", "👩‍💻", "e\u0301"]);
+        assert.deepEqual(await next.locator(".byDIFFinline").allTextContents(), words ? ["125", "👩‍🔬", "cafe\u0300"] : ["5", "👩‍🔬", "e\u0300"]);
+      }
       assert.equal(await old.textContent(), before.split("\r")[0]);
       assert.equal(await next.textContent(), after.split("\n")[0]);
       assert.equal(await page.locator(".byDIFFinline").count(), 6);
+      await page.evaluate(() => diff.setOptions({ highlightWords: false }));
     }
   });
 
-  await t.test("character highlighting can be toggled without losing loaded rows", async () => {
+  await t.test("word and character highlights can be toggled without losing loaded rows", async () => {
     for (const view of ["split", "unified"]) {
       await page.evaluate((view) => {
         window.diff = byDIFFviewer(root, "price 10\nqty 2", "price 15\nqty 3", { view, batchSize: 1, highlightCharacters: false });
@@ -235,10 +245,11 @@ test("DIFF library", { timeout: 30000 }, async (t) => {
       assert.equal(await marks.count(), 0);
       assert.ok(await page.locator("#viewer .byDIFFdelete").count());
       assert.ok(await page.locator("#viewer .byDIFFinsert").count());
-      for (let cycle = 0; cycle < 2; cycle++) {
+      for (const words of [true, false, true]) {
+        await page.evaluate((highlightWords) => diff.setOptions({ highlightWords }), words);
         await page.evaluate(() => diff.setOptions({ highlightCharacters: true }));
         await marks.nth(3).waitFor();
-        assert.deepEqual((await marks.allTextContents()).sort(), ["0", "2", "3", "5"]);
+        assert.deepEqual((await marks.allTextContents()).sort(), words ? ["10", "15", "2", "3"] : ["0", "2", "3", "5"]);
         await page.evaluate(() => diff.setOptions({ highlightCharacters: false }));
         assert.equal(await marks.count(), 0);
         assert.ok(await first.evaluate((row) => row.isConnected));
@@ -250,11 +261,13 @@ test("DIFF library", { timeout: 30000 }, async (t) => {
   await t.test("insertions, deletions and ignored whitespace retain original text", async () => {
     const before = "  sum(a, b)  \nabcde\ntrailing \n";
     const after = "sum( a, b, c)\nace\ntrailing\n";
-    for (const [mode, oldRuns, newRuns] of [
-      ["all", ["b", "d"], [",", "c"]],
-      ["trim", ["b", "d"], [" ", ", c"]]
+    for (const [mode, highlightWords, oldRuns, newRuns] of [
+      ["all", false, ["b", "d"], [",", "c"]],
+      ["trim", false, ["b", "d"], [" ", ", c"]],
+      ["all", true, ["abcde"], [",", "c", "ace"]],
+      ["trim", true, ["abcde"], [" ", ", c", "ace"]]
     ]) {
-      await page.evaluate(([old, next, ignoreWhitespace]) => byDIFFviewer(root, old, next, { ignoreWhitespace }).ready, [before, after, mode]);
+      await page.evaluate(([old, next, ignoreWhitespace, highlightWords]) => byDIFFviewer(root, old, next, { ignoreWhitespace, highlightWords }).ready, [before, after, mode, highlightWords]);
       await page.locator(".byDIFFinline").first().waitFor();
       assert.deepEqual(await page.locator(".byDIFFdelete .byDIFFinline").allTextContents(), oldRuns);
       assert.deepEqual(await page.locator(".byDIFFinsert .byDIFFinline").allTextContents(), newRuns);
@@ -282,7 +295,7 @@ test("DIFF library", { timeout: 30000 }, async (t) => {
   });
 
   await t.test("expensive pairs keep line shading while nearby pairs still highlight", async () => {
-    await page.evaluate(() => byDIFFviewer(root, `${"x".repeat(4096)}a\n${"x".repeat(200)}\nok 1`, `${"x".repeat(4096)}b\n${"y".repeat(200)}\nok 2`).ready);
+    await page.evaluate(() => byDIFFviewer(root, `${"x".repeat(4096)}a\n${"x ".repeat(200)}\nok 1`, `${"x".repeat(4096)}b\n${"y ".repeat(200)}\nok 2`).ready);
     await page.locator(".byDIFFinline").first().waitFor();
     assert.deepEqual(await page.locator(".byDIFFinline").allTextContents(), ["1", "2"]);
     assert.equal(await page.locator("tr.byDIFFchange").count(), 3);
