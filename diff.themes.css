@@ -19,8 +19,6 @@
   --by-view-string: #373;
   --by-view-literal: #959;
   --by-view-error: #a23;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fed;
 }
 
 .byDIFFdocument.dark[data-theme="dracula"] {
@@ -34,8 +32,6 @@
   --by-view-string: #ef8;
   --by-view-literal: #b9f;
   --by-view-error: #f88;
-  --by-diff-add: #343;
-  --by-diff-remove: #434;
 }
 
 /* ===== DARCULA ===== */
@@ -51,8 +47,6 @@
   --by-view-string: #573;
   --by-view-literal: #659;
   --by-view-error: #b33;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fdd;
 }
 
 .byDIFFdocument.dark[data-theme="darcula"] {
@@ -66,8 +60,6 @@
   --by-view-string: #7b8;
   --by-view-literal: #8ac;
   --by-view-error: #f87;
-  --by-diff-add: #343;
-  --by-diff-remove: #433;
 }
 
 /* ===== NORD ===== */
@@ -83,8 +75,6 @@
   --by-view-string: #464;
   --by-view-literal: #758;
   --by-view-error: #a45;
-  --by-diff-add: #ddd;
-  --by-diff-remove: #ede;
 }
 
 .byDIFFdocument.dark[data-theme="nord"] {
@@ -98,8 +88,6 @@
   --by-view-string: #ab8;
   --by-view-literal: #cab;
   --by-view-error: #daa;
-  --by-diff-add: #344;
-  --by-diff-remove: #534;
 }
 
 /* ===== CATPPUCCIN ===== */
@@ -115,8 +103,6 @@
   --by-view-string: #372;
   --by-view-literal: #a40;
   --by-view-error: #c13;
-  --by-diff-add: #ded;
-  --by-diff-remove: #ede;
 }
 
 .byDIFFdocument.dark[data-theme="catppuccin"] {
@@ -130,8 +116,6 @@
   --by-view-string: #ad9;
   --by-view-literal: #fb8;
   --by-view-error: #e8a;
-  --by-diff-add: #233;
-  --by-diff-remove: #423;
 }
 
 /* ===== CATPPUCCIN FRAPPÉ ===== */
@@ -147,8 +131,6 @@
   --by-view-string: #372;
   --by-view-literal: #a40;
   --by-view-error: #c13;
-  --by-diff-add: #ded;
-  --by-diff-remove: #ede;
 }
 
 .byDIFFdocument.dark[data-theme="catppuccin-frappe"] {
@@ -162,8 +144,6 @@
   --by-view-string: #ac8;
   --by-view-literal: #e97;
   --by-view-error: #e99;
-  --by-diff-add: #344;
-  --by-diff-remove: #535;
 }
 
 /* ===== CATPPUCCIN MACCHIATO ===== */
@@ -179,8 +159,6 @@
   --by-view-string: #372;
   --by-view-literal: #a40;
   --by-view-error: #c13;
-  --by-diff-add: #ded;
-  --by-diff-remove: #ede;
 }
 
 .byDIFFdocument.dark[data-theme="catppuccin-macchiato"] {
@@ -194,8 +172,6 @@
   --by-view-string: #ad9;
   --by-view-literal: #ea7;
   --by-view-error: #e89;
-  --by-diff-add: #344;
-  --by-diff-remove: #434;
 }
 
 /* ===== ROSÉ PINE ===== */
@@ -211,8 +187,6 @@
   --by-view-string: #268;
   --by-view-literal: #955;
   --by-view-error: #956;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fdd;
 }
 
 .byDIFFdocument.dark[data-theme="rose-pine"] {
@@ -226,8 +200,6 @@
   --by-view-string: #eb7;
   --by-view-literal: #cae;
   --by-view-error: #e79;
-  --by-diff-add: #233;
-  --by-diff-remove: #423;
 }
 
 /* ===== ROSÉ PINE MOON ===== */
@@ -243,8 +215,6 @@
   --by-view-string: #268;
   --by-view-literal: #955;
   --by-view-error: #956;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fdd;
 }
 
 .byDIFFdocument.dark[data-theme="rose-pine-moon"] {
@@ -258,8 +228,6 @@
   --by-view-string: #eb7;
   --by-view-literal: #e99;
   --by-view-error: #e79;
-  --by-diff-add: #333;
-  --by-diff-remove: #424;
 }
 
 /* ===== GRUVBOX ===== */
@@ -275,8 +243,6 @@
   --by-view-string: #661;
   --by-view-literal: #847;
   --by-view-error: #900;
-  --by-diff-add: #eeb;
-  --by-diff-remove: #fdb;
 }
 
 .byDIFFdocument.dark[data-theme="gruvbox"] {
@@ -290,8 +256,6 @@
   --by-view-string: #bb2;
   --by-view-literal: #d8a;
   --by-view-error: #f87;
-  --by-diff-add: #343;
-  --by-diff-remove: #433;
 }
 
 /* ===== GRUVBOX MATERIAL ===== */
@@ -307,8 +271,8 @@
   --by-view-string: #562;
   --by-view-literal: #756;
   --by-view-error: #900;
-  --by-diff-add: #dda;
-  --by-diff-remove: #edb;
+  --by-diff-add: color-mix(in srgb, var(--by-view-bg) 55%, #284);
+  --by-diff-remove: color-mix(in srgb, var(--by-view-bg) 55%, #c45);
 }
 
 .byDIFFdocument.dark[data-theme="gruvbox-material"] {
@@ -322,8 +286,6 @@
   --by-view-string: #ab6;
   --by-view-literal: #d9a;
   --by-view-error: #e88;
-  --by-diff-add: #343;
-  --by-diff-remove: #433;
 }
 
 /* ===== TOKYO NIGHT ===== */
@@ -339,8 +301,6 @@
   --by-view-string: #463;
   --by-view-literal: #74b;
   --by-view-error: #a24;
-  --by-diff-add: #cdc;
-  --by-diff-remove: #dcd;
 }
 
 .byDIFFdocument.dark[data-theme="tokyo-night"] {
@@ -354,8 +314,6 @@
   --by-view-string: #9c6;
   --by-view-literal: #f96;
   --by-view-error: #f78;
-  --by-diff-add: #233;
-  --by-diff-remove: #423;
 }
 
 /* ===== TOKYO STORM ===== */
@@ -371,8 +329,6 @@
   --by-view-string: #462;
   --by-view-literal: #952;
   --by-view-error: #a35;
-  --by-diff-add: #ddd;
-  --by-diff-remove: #edd;
 }
 
 .byDIFFdocument.dark[data-theme="tokyo-storm"] {
@@ -386,8 +342,6 @@
   --by-view-string: #9c6;
   --by-view-literal: #f96;
   --by-view-error: #f89;
-  --by-diff-add: #344;
-  --by-diff-remove: #434;
 }
 
 /* ===== TOKYO MOON ===== */
@@ -403,8 +357,6 @@
   --by-view-string: #463;
   --by-view-literal: #852;
   --by-view-error: #a35;
-  --by-diff-add: #ddd;
-  --by-diff-remove: #ede;
 }
 
 .byDIFFdocument.dark[data-theme="tokyo-moon"] {
@@ -418,8 +370,6 @@
   --by-view-string: #be8;
   --by-view-literal: #fc7;
   --by-view-error: #f77;
-  --by-diff-add: #333;
-  --by-diff-remove: #434;
 }
 
 /* ===== ONE ===== */
@@ -435,8 +385,6 @@
   --by-view-string: #373;
   --by-view-literal: #860;
   --by-view-error: #b43;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fee;
 }
 
 .byDIFFdocument.dark[data-theme="one"] {
@@ -450,8 +398,6 @@
   --by-view-string: #9b7;
   --by-view-literal: #c96;
   --by-view-error: #e99;
-  --by-diff-add: #343;
-  --by-diff-remove: #434;
 }
 
 /* ===== MATERIAL ===== */
@@ -467,8 +413,6 @@
   --by-view-string: #573;
   --by-view-literal: #950;
   --by-view-error: #c24;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fee;
 }
 
 .byDIFFdocument.dark[data-theme="material"] {
@@ -482,8 +426,6 @@
   --by-view-string: #be8;
   --by-view-literal: #f97;
   --by-view-error: #e99;
-  --by-diff-add: #344;
-  --by-diff-remove: #434;
 }
 
 /* ===== MATERIAL OCEAN ===== */
@@ -499,8 +441,6 @@
   --by-view-string: #375;
   --by-view-literal: #951;
   --by-view-error: #b35;
-  --by-diff-add: #ded;
-  --by-diff-remove: #ede;
 }
 
 .byDIFFdocument.dark[data-theme="material-ocean"] {
@@ -514,8 +454,6 @@
   --by-view-string: #be8;
   --by-view-literal: #f86;
   --by-view-error: #f57;
-  --by-diff-add: #232;
-  --by-diff-remove: #322;
 }
 
 /* ===== NIGHT OWL ===== */
@@ -531,8 +469,6 @@
   --by-view-string: #473;
   --by-view-literal: #a50;
   --by-view-error: #b43;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fee;
 }
 
 .byDIFFdocument.dark[data-theme="night-owl"] {
@@ -546,8 +482,6 @@
   --by-view-string: #ad6;
   --by-view-literal: #f86;
   --by-view-error: #e66;
-  --by-diff-add: #133;
-  --by-diff-remove: #223;
 }
 
 /* ===== SYNTHWAVE ===== */
@@ -563,8 +497,6 @@
   --by-view-string: #176;
   --by-view-literal: #950;
   --by-view-error: #b35;
-  --by-diff-add: #eee;
-  --by-diff-remove: #fde;
 }
 
 .byDIFFdocument.dark[data-theme="synthwave"] {
@@ -578,8 +510,6 @@
   --by-view-string: #7eb;
   --by-view-literal: #fd5;
   --by-view-error: #f77;
-  --by-diff-add: #333;
-  --by-diff-remove: #434;
 }
 
 /* ===== AYU ===== */
@@ -595,8 +525,6 @@
   --by-view-string: #572;
   --by-view-literal: #759;
   --by-view-error: #a55;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fee;
 }
 
 .byDIFFdocument.dark[data-theme="ayu"] {
@@ -610,8 +538,6 @@
   --by-view-string: #bc5;
   --by-view-literal: #eb5;
   --by-view-error: #e77;
-  --by-diff-add: #232;
-  --by-diff-remove: #322;
 }
 
 /* ===== EVERFOREST ===== */
@@ -627,8 +553,6 @@
   --by-view-string: #573;
   --by-view-literal: #858;
   --by-view-error: #a45;
-  --by-diff-add: #eec;
-  --by-diff-remove: #fdd;
 }
 
 .byDIFFdocument.dark[data-theme="everforest"] {
@@ -642,8 +566,6 @@
   --by-view-string: #ab8;
   --by-view-literal: #d9b;
   --by-view-error: #e99;
-  --by-diff-add: #344;
-  --by-diff-remove: #434;
 }
 
 /* ===== KANAGAWA ===== */
@@ -659,8 +581,6 @@
   --by-view-string: #563;
   --by-view-literal: #946;
   --by-view-error: #a34;
-  --by-diff-add: #dda;
-  --by-diff-remove: #edb;
 }
 
 .byDIFFdocument.dark[data-theme="kanagawa"] {
@@ -674,8 +594,6 @@
   --by-view-string: #9b6;
   --by-view-literal: #c89;
   --by-view-error: #e77;
-  --by-diff-add: #333;
-  --by-diff-remove: #423;
 }
 
 /* ===== SELENIZED ===== */
@@ -691,8 +609,6 @@
   --by-view-string: #370;
   --by-view-literal: #75a;
   --by-view-error: #c22;
-  --by-diff-add: #eec;
-  --by-diff-remove: #fdc;
 }
 
 .byDIFFdocument.dark[data-theme="selenized"] {
@@ -706,8 +622,6 @@
   --by-view-string: #8c5;
   --by-view-literal: #e9c;
   --by-view-error: #f99;
-  --by-diff-add: #254;
-  --by-diff-remove: #345;
 }
 
 /* ===== VS CODE ===== */
@@ -723,8 +637,6 @@
   --by-view-string: #a11;
   --by-view-literal: #075;
   --by-view-error: #c33;
-  --by-diff-add: #eee;
-  --by-diff-remove: #fee;
 }
 
 .byDIFFdocument.dark[data-theme="vscode"] {
@@ -738,8 +650,6 @@
   --by-view-string: #c97;
   --by-view-literal: #bca;
   --by-view-error: #e87;
-  --by-diff-add: #232;
-  --by-diff-remove: #423;
 }
 
 /* ===== MONOKAI DIMMED ===== */
@@ -755,8 +665,6 @@
   --by-view-string: #662;
   --by-view-literal: #858;
   --by-view-error: #b45;
-  --by-diff-add: #ded;
-  --by-diff-remove: #edd;
 }
 
 .byDIFFdocument.dark[data-theme="monokai-dimmed"] {
@@ -770,8 +678,6 @@
   --by-view-string: #cb8;
   --by-view-literal: #a9a;
   --by-view-error: #d88;
-  --by-diff-add: #232;
-  --by-diff-remove: #423;
 }
 
 /* ===== DISCORD ===== */
@@ -787,8 +693,6 @@
   --by-view-string: #274;
   --by-view-literal: #85b;
   --by-view-error: #c33;
-  --by-diff-add: #eee;
-  --by-diff-remove: #fee;
 }
 
 .byDIFFdocument.dark[data-theme="discord"] {
@@ -802,8 +706,6 @@
   --by-view-string: #8da;
   --by-view-literal: #cbe;
   --by-view-error: #f89;
-  --by-diff-add: #344;
-  --by-diff-remove: #534;
 }
 
 /* ===== SLACK ===== */
@@ -819,8 +721,6 @@
   --by-view-string: #276;
   --by-view-literal: #859;
   --by-view-error: #b35;
-  --by-diff-add: #eee;
-  --by-diff-remove: #fee;
 }
 
 .byDIFFdocument.dark[data-theme="slack"] {
@@ -834,8 +734,6 @@
   --by-view-string: #8db;
   --by-view-literal: #db7;
   --by-view-error: #f9a;
-  --by-diff-add: #424;
-  --by-diff-remove: #524;
 }
 
 /* ===== BONYUR ===== */
@@ -851,8 +749,6 @@
   --by-view-string: #404040;
   --by-view-literal: #600;
   --by-view-error: #a20d29;
-  --by-diff-add: #d6e4db;
-  --by-diff-remove: #e9bec1;
 }
 
 .byDIFFdocument.dark[data-theme="bonyur"] {
@@ -866,8 +762,6 @@
   --by-view-string: #ccc;
   --by-view-literal: #f0b9bc;
   --by-view-error: #ff8990;
-  --by-diff-add: #394c40;
-  --by-diff-remove: #600;
 }
 
 /* ===== SAKURA ===== */
@@ -883,8 +777,6 @@
   --by-view-string: #474;
   --by-view-literal: #84a;
   --by-view-error: #b35;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fde;
 }
 
 .byDIFFdocument.dark[data-theme="sakura"] {
@@ -898,8 +790,6 @@
   --by-view-string: #bd9;
   --by-view-literal: #daf;
   --by-view-error: #f89;
-  --by-diff-add: #333;
-  --by-diff-remove: #523;
 }
 
 /* ===== BUBBLEGUM ===== */
@@ -915,8 +805,6 @@
   --by-view-string: #165;
   --by-view-literal: #83a;
   --by-view-error: #a25;
-  --by-diff-add: #edd;
-  --by-diff-remove: #fce;
 }
 
 .byDIFFdocument.dark[data-theme="bubblegum"] {
@@ -930,8 +818,6 @@
   --by-view-string: #9ec;
   --by-view-literal: #daf;
   --by-view-error: #f9a;
-  --by-diff-add: #423;
-  --by-diff-remove: #513;
 }
 
 /* ===== CANDY ===== */
@@ -947,8 +833,6 @@
   --by-view-string: #276;
   --by-view-literal: #84b;
   --by-view-error: #b35;
-  --by-diff-add: #eee;
-  --by-diff-remove: #fde;
 }
 
 .byDIFFdocument.dark[data-theme="candy"] {
@@ -962,8 +846,6 @@
   --by-view-string: #9dc;
   --by-view-literal: #caf;
   --by-view-error: #f9b;
-  --by-diff-add: #334;
-  --by-diff-remove: #424;
 }
 
 /* ===== ROSE GOLD ===== */
@@ -979,8 +861,6 @@
   --by-view-string: #564;
   --by-view-literal: #858;
   --by-view-error: #b35;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fdd;
 }
 
 .byDIFFdocument.dark[data-theme="rose-gold"] {
@@ -994,8 +874,6 @@
   --by-view-string: #cd9;
   --by-view-literal: #dae;
   --by-view-error: #f99;
-  --by-diff-add: #333;
-  --by-diff-remove: #523;
 }
 
 /* ===== LAVENDER ===== */
@@ -1011,8 +889,6 @@
   --by-view-string: #375;
   --by-view-literal: #858;
   --by-view-error: #a36;
-  --by-diff-add: #dde;
-  --by-diff-remove: #ede;
 }
 
 .byDIFFdocument.dark[data-theme="lavender"] {
@@ -1026,8 +902,6 @@
   --by-view-string: #adb;
   --by-view-literal: #ebd;
   --by-view-error: #f9b;
-  --by-diff-add: #334;
-  --by-diff-remove: #424;
 }
 
 /* ===== CYBERPUNK ===== */
@@ -1043,8 +917,6 @@
   --by-view-string: #374;
   --by-view-literal: #950;
   --by-view-error: #b34;
-  --by-diff-add: #eeb;
-  --by-diff-remove: #fec;
 }
 
 .byDIFFdocument.dark[data-theme="cyberpunk"] {
@@ -1058,8 +930,6 @@
   --by-view-string: #9eb;
   --by-view-literal: #fb7;
   --by-view-error: #f89;
-  --by-diff-add: #333;
-  --by-diff-remove: #423;
 }
 
 /* ===== SUNSET ===== */
@@ -1075,8 +945,6 @@
   --by-view-string: #563;
   --by-view-literal: #849;
   --by-view-error: #b34;
-  --by-diff-add: #eec;
-  --by-diff-remove: #fdc;
 }
 
 .byDIFFdocument.dark[data-theme="sunset"] {
@@ -1090,8 +958,6 @@
   --by-view-string: #bd9;
   --by-view-literal: #dae;
   --by-view-error: #f88;
-  --by-diff-add: #433;
-  --by-diff-remove: #524;
 }
 
 /* ===== VOLCANO ===== */
@@ -1107,8 +973,6 @@
   --by-view-string: #463;
   --by-view-literal: #849;
   --by-view-error: #b34;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fdd;
 }
 
 .byDIFFdocument.dark[data-theme="volcano"] {
@@ -1122,8 +986,6 @@
   --by-view-string: #cd9;
   --by-view-literal: #dae;
   --by-view-error: #f89;
-  --by-diff-add: #332;
-  --by-diff-remove: #422;
 }
 
 /* ===== AMBER ===== */
@@ -1139,8 +1001,6 @@
   --by-view-string: #564;
   --by-view-literal: #858;
   --by-view-error: #b34;
-  --by-diff-add: #eec;
-  --by-diff-remove: #fdc;
 }
 
 .byDIFFdocument.dark[data-theme="amber"] {
@@ -1154,8 +1014,6 @@
   --by-view-string: #cd8;
   --by-view-literal: #eb8;
   --by-view-error: #f98;
-  --by-diff-add: #332;
-  --by-diff-remove: #422;
 }
 
 /* ===== TERMINAL ===== */
@@ -1171,8 +1029,6 @@
   --by-view-string: #263;
   --by-view-literal: #669;
   --by-view-error: #a34;
-  --by-diff-add: #ded;
-  --by-diff-remove: #eed;
 }
 
 .byDIFFdocument.dark[data-theme="terminal"] {
@@ -1186,8 +1042,6 @@
   --by-view-string: #ae9;
   --by-view-literal: #bd8;
   --by-view-error: #f99;
-  --by-diff-add: #232;
-  --by-diff-remove: #322;
 }
 
 /* ===== PAPER ===== */
@@ -1203,8 +1057,6 @@
   --by-view-string: #563;
   --by-view-literal: #858;
   --by-view-error: #a34;
-  --by-diff-add: #eed;
-  --by-diff-remove: #fed;
 }
 
 .byDIFFdocument.dark[data-theme="paper"] {
@@ -1218,8 +1070,6 @@
   --by-view-string: #bc9;
   --by-view-literal: #cad;
   --by-view-error: #e99;
-  --by-diff-add: #332;
-  --by-diff-remove: #422;
 }
 
 /* ===== INK ===== */
@@ -1235,8 +1085,6 @@
   --by-view-string: #454;
   --by-view-literal: #656;
   --by-view-error: #a34;
-  --by-diff-add: #ded;
-  --by-diff-remove: #ede;
 }
 
 .byDIFFdocument.dark[data-theme="ink"] {
@@ -1250,8 +1098,6 @@
   --by-view-string: #bcb;
   --by-view-literal: #cbd;
   --by-view-error: #e9a;
-  --by-diff-add: #232;
-  --by-diff-remove: #323;
 }
 
 /* ===== OCEAN ===== */
@@ -1267,8 +1113,6 @@
   --by-view-string: #374;
   --by-view-literal: #65a;
   --by-view-error: #b45;
-  --by-diff-add: #dee;
-  --by-diff-remove: #eee;
 }
 
 .byDIFFdocument.dark[data-theme="ocean"] {
@@ -1282,8 +1126,6 @@
   --by-view-string: #ada;
   --by-view-literal: #dae;
   --by-view-error: #f9a;
-  --by-diff-add: #244;
-  --by-diff-remove: #334;
 }
 
 /* ===== FOREST ===== */
@@ -1299,8 +1141,6 @@
   --by-view-string: #473;
   --by-view-literal: #758;
   --by-view-error: #b45;
-  --by-diff-add: #dec;
-  --by-diff-remove: #edd;
 }
 
 .byDIFFdocument.dark[data-theme="forest"] {
@@ -1314,8 +1154,6 @@
   --by-view-string: #cd9;
   --by-view-literal: #cad;
   --by-view-error: #e9a;
-  --by-diff-add: #243;
-  --by-diff-remove: #333;
 }
 
 /* ===== MINT ===== */
@@ -1331,8 +1169,6 @@
   --by-view-string: #374;
   --by-view-literal: #759;
   --by-view-error: #b35;
-  --by-diff-add: #ded;
-  --by-diff-remove: #eed;
 }
 
 .byDIFFdocument.dark[data-theme="mint"] {
@@ -1346,8 +1182,6 @@
   --by-view-string: #be9;
   --by-view-literal: #cbe;
   --by-view-error: #f9b;
-  --by-diff-add: #243;
-  --by-diff-remove: #333;
 }
 
 /* ===== ICE ===== */
@@ -1363,8 +1197,6 @@
   --by-view-string: #374;
   --by-view-literal: #75a;
   --by-view-error: #b36;
-  --by-diff-add: #dee;
-  --by-diff-remove: #eee;
 }
 
 .byDIFFdocument.dark[data-theme="ice"] {
@@ -1378,8 +1210,6 @@
   --by-view-string: #ada;
   --by-view-literal: #cbe;
   --by-view-error: #f9b;
-  --by-diff-add: #244;
-  --by-diff-remove: #334;
 }
 
 /* ===== SEPIA ===== */
@@ -1395,8 +1225,6 @@
   --by-view-string: #563;
   --by-view-literal: #757;
   --by-view-error: #a34;
-  --by-diff-add: #ddb;
-  --by-diff-remove: #edc;
 }
 
 .byDIFFdocument.dark[data-theme="sepia"] {
@@ -1410,6 +1238,4 @@
   --by-view-string: #bc8;
   --by-view-literal: #cac;
   --by-view-error: #e99;
-  --by-diff-add: #332;
-  --by-diff-remove: #432;
 }

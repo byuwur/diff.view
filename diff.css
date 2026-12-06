@@ -176,6 +176,11 @@
   user-select: none;
   font: 0.875em/var(--by-view-line-height, 1.5) var(--by-view-content-font, ui-monospace, monospace);
 }
+.byDIFFdocument .byDIFFtable[data-view="unified"] tr:is(.byDIFFinsert, .byDIFFdelete),
+.byDIFFdocument td:is(.byDIFFinsert, .byDIFFdelete) {
+  color: var(--_diff-change-text);
+  --by-view-secondary: var(--_diff-change-text);
+}
 .byDIFFdocument .byDIFFtable[data-view="unified"] .byDIFFinsert,
 .byDIFFdocument td.byDIFFinsert {
   background: color-mix(in srgb, var(--by-diff-add) var(--by-diff-line-opacity), transparent);
@@ -634,8 +639,9 @@
   --by-view-string: #670;
   --by-view-literal: #74b;
   --by-view-error: #c26;
-  --by-diff-add: #dec;
-  --by-diff-remove: #fdd;
+  --by-diff-add: color-mix(in srgb, var(--by-view-bg) 70%, #284);
+  --by-diff-remove: color-mix(in srgb, var(--by-view-bg) 70%, #c45);
+  --_diff-change-text: color-mix(in srgb, var(--by-view-text) 60%, #000);
 }
 
 /* ===== DARK ===== */
@@ -653,8 +659,9 @@
   --by-view-string: #ed7;
   --by-view-literal: #a8f;
   --by-view-error: #f27;
-  --by-diff-add: #343;
-  --by-diff-remove: #533;
+  --by-diff-add: color-mix(in srgb, var(--by-view-bg) 50%, #284);
+  --by-diff-remove: color-mix(in srgb, var(--by-view-bg) 50%, #c45);
+  --_diff-change-text: color-mix(in srgb, var(--by-view-text) 30%, #fff);
 }
 
 /* ===== GITHUB ===== */
@@ -670,8 +677,6 @@
   --by-view-string: #136;
   --by-view-literal: #85d;
   --by-view-error: #a12;
-  --by-diff-add: #dfd;
-  --by-diff-remove: #fee;
 }
 /* Dark */
 .byDIFFdocument.dark[data-theme="github"] {
@@ -685,8 +690,6 @@
   --by-view-string: #adf;
   --by-view-literal: #caf;
   --by-view-error: #f77;
-  --by-diff-add: #121;
-  --by-diff-remove: #312;
 }
 
 /* ===== SOLARIZED ===== */
@@ -702,8 +705,6 @@
   --by-view-string: #890;
   --by-view-literal: #67c;
   --by-view-error: #d33;
-  --by-diff-add: #dec;
-  --by-diff-remove: #edc;
 }
 /* Dark */
 .byDIFFdocument.dark[data-theme="solarized"] {
@@ -717,8 +718,7 @@
   --by-view-string: #990;
   --by-view-literal: #b80;
   --by-view-error: #d33;
-  --by-diff-add: #133;
-  --by-diff-remove: #323;
+  --by-diff-remove: color-mix(in srgb, var(--by-view-bg) 30%, #c45);
 }
 
 /* ===== HIGH CONTRAST ===== */
@@ -734,8 +734,8 @@
   --by-view-string: #053;
   --by-view-literal: #506;
   --by-view-error: #900;
-  --by-diff-add: #eec;
-  --by-diff-remove: #fee;
+  --by-diff-add: #ada;
+  --by-diff-remove: #faa;
 }
 /* Dark */
 .byDIFFdocument.dark[data-theme="high-contrast"] {
@@ -749,6 +749,6 @@
   --by-view-string: #ff0;
   --by-view-literal: #fbf;
   --by-view-error: #fbb;
-  --by-diff-add: #121;
-  --by-diff-remove: #211;
+  --by-diff-add: #153;
+  --by-diff-remove: #723;
 }

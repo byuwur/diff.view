@@ -43,6 +43,43 @@ test("DIFF library", { timeout: 30000 }, async (t) => {
     assert.match(await page.locator(".byDIFFtable").textContent(), /new/);
   });
 
+  await t.test("changed lines stand out in muted palettes and their highlighted text stays legible", async () => {
+    await page.addStyleTag({ path: path.join(__dirname, "../diff.themes.css") });
+    for (const [theme, palette] of [
+      ["dark", "solarized"],
+      ["dark", "high-contrast"],
+      ["light", "gruvbox-material"]
+    ]) {
+      await page.evaluate(([theme, palette]) => byDIFFviewer(root, "Old wording", "New wording", { theme, palette, animations: false }).ready, [theme, palette]);
+      await page.locator(".byDIFFinsert .byDIFFinline").first().waitFor();
+      const readings = await page.evaluate(() => {
+        const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+        // Paint the layers in display order so translucent inline highlights count.
+        const luminance = (color) => {
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, 1, 1);
+          const [r, g, b] = Array.from(ctx.getImageData(0, 0, 1, 1).data, (c) => {
+            const value = c / 255;
+            return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        return [".byDIFFdelete", ".byDIFFinsert"].map((side) => {
+          const mark = root.querySelector(side + " .byDIFFinline");
+          const panel = luminance(getComputedStyle(root.querySelector(".byVIEWpanel")).backgroundColor);
+          const row = luminance(getComputedStyle(mark.closest(side)).backgroundColor);
+          const inline = luminance(getComputedStyle(mark).backgroundColor);
+          const ink = luminance(getComputedStyle(mark).color);
+          return { side, row: contrast(panel, row), text: contrast(ink, row), inlineText: contrast(ink, inline) };
+        });
+      });
+      for (const { side, row, text, inlineText } of readings) {
+        assert.ok(row >= 1.3 && text >= 4.5 && inlineText >= 4.5, `${palette} ${theme} ${side}: row ${row}, text ${text}, inline text ${inlineText}`);
+      }
+    }
+  });
+
   await t.test("compared markup stays inert", async () => {
     await page.evaluate(() => byDIFFviewer(root, "keep", /* HTML */ `keep<img src="x" onerror="window.injected=1" />`).ready);
     await page.locator(".byDIFFinline").waitFor();
