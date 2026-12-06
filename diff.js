@@ -399,6 +399,7 @@
     if (typeof source !== "string") throw new TypeError("Diff inputs must be strings.");
     if (source.length > 2000000) throw new RangeError("Each diff input is limited to 2 million characters.");
     const normalized = source.replace(/\r\n?/g, "\n");
+    // Keep each newline with its line so the edit list can reconstruct either input.
     const lines = normalized.match(/[^\n]*\n|[^\n]+$/g) || [];
     // Keep the final blank line separate from the preceding line's text.
     if (normalized.endsWith("\n")) lines.push("");
