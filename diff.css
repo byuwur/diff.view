@@ -7,7 +7,7 @@
 
 /* byuwur was here */
 
-/* Monokai is the default. Classes select mode; named data-theme values select a palette.
+/* GitHub is the default. Classes select mode; named data-theme values select a palette.
    data-theme="light" / "dark" remain mode aliases and override mode classes. */
 
 /* ===== VIEWER ===== */
@@ -24,7 +24,7 @@
 @property --by-view-alt {
   syntax: "<color>";
   inherits: true;
-  initial-value: #eed;
+  initial-value: #eff;
 }
 @property --by-diff-add {
   syntax: "<color>";
@@ -636,44 +636,6 @@
 .byDIFFdocument[data-theme="light"] {
   color-scheme: light;
   --by-view-toggle-position: -100%;
-  --by-view-muted: #887;
-  --by-view-bg: #ffe;
-  --by-view-text: #222;
-  --by-view-border: #ddc;
-  --by-view-secondary: #665;
-  --by-view-accent: #078;
-  --by-view-alt: #eed;
-  --by-view-string: #670;
-  --by-view-literal: #74b;
-  --by-view-error: #c26;
-  --by-diff-add: color-mix(in srgb, var(--by-view-bg) 70%, #284);
-  --by-diff-remove: color-mix(in srgb, var(--by-view-bg) 70%, #c45);
-  --_diff-change-text: color-mix(in srgb, var(--by-view-text) 60%, #000);
-}
-
-/* ===== DARK ===== */
-.byDIFFdocument.dark:not([data-theme="light"]),
-.byDIFFdocument[data-theme="dark"] {
-  color-scheme: dark;
-  --by-view-toggle-position: 0%;
-  --by-view-muted: #776;
-  --by-view-bg: #222;
-  --by-view-text: #ffe;
-  --by-view-border: #444;
-  --by-view-secondary: #aa8;
-  --by-view-accent: #6de;
-  --by-view-alt: #333;
-  --by-view-string: #ed7;
-  --by-view-literal: #a8f;
-  --by-view-error: #f27;
-  --by-diff-add: color-mix(in srgb, var(--by-view-bg) 50%, #284);
-  --by-diff-remove: color-mix(in srgb, var(--by-view-bg) 50%, #c45);
-  --_diff-change-text: color-mix(in srgb, var(--by-view-text) 30%, #fff);
-}
-
-/* ===== GITHUB ===== */
-/* Light */
-.byDIFFdocument[data-theme="github"]:not(.dark) {
   --by-view-muted: #566;
   --by-view-bg: #fff;
   --by-view-text: #222;
@@ -684,9 +646,16 @@
   --by-view-string: #136;
   --by-view-literal: #85d;
   --by-view-error: #a12;
+  --by-diff-add: color-mix(in srgb, var(--by-view-bg) 70%, #284);
+  --by-diff-remove: color-mix(in srgb, var(--by-view-bg) 70%, #c45);
+  --_diff-change-text: color-mix(in srgb, var(--by-view-text) 60%, #000);
 }
-/* Dark */
-.byDIFFdocument.dark[data-theme="github"] {
+
+/* ===== DARK ===== */
+.byDIFFdocument.dark:not([data-theme="light"]),
+.byDIFFdocument[data-theme="dark"] {
+  color-scheme: dark;
+  --by-view-toggle-position: 0%;
   --by-view-muted: #999;
   --by-view-bg: #111;
   --by-view-text: #eef;
@@ -697,6 +666,37 @@
   --by-view-string: #adf;
   --by-view-literal: #caf;
   --by-view-error: #f77;
+  --by-diff-add: color-mix(in srgb, var(--by-view-bg) 50%, #284);
+  --by-diff-remove: color-mix(in srgb, var(--by-view-bg) 50%, #c45);
+  --_diff-change-text: color-mix(in srgb, var(--by-view-text) 30%, #fff);
+}
+
+/* ===== MONOKAI ===== */
+/* Light */
+.byDIFFdocument[data-theme="monokai"]:not(.dark) {
+  --by-view-muted: #887;
+  --by-view-bg: #ffe;
+  --by-view-text: #222;
+  --by-view-border: #ddc;
+  --by-view-secondary: #665;
+  --by-view-accent: #078;
+  --by-view-alt: #eed;
+  --by-view-string: #670;
+  --by-view-literal: #74b;
+  --by-view-error: #c26;
+}
+/* Dark */
+.byDIFFdocument.dark[data-theme="monokai"] {
+  --by-view-muted: #776;
+  --by-view-bg: #222;
+  --by-view-text: #ffe;
+  --by-view-border: #444;
+  --by-view-secondary: #aa8;
+  --by-view-accent: #6de;
+  --by-view-alt: #333;
+  --by-view-string: #ed7;
+  --by-view-literal: #a8f;
+  --by-view-error: #f27;
 }
 
 /* ===== SOLARIZED ===== */

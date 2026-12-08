@@ -364,25 +364,25 @@ Line backgrounds use the palette’s green addition and red deletion colors at `
 
 ### Shared controls and lifecycle
 
-| Option             | Default     | Behavior                                                                                                                                                   |
-| ------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `animations`       | `true`      | Animate controls, disclosures and theme backgrounds. Overrides the system motion preference.                                                               |
-| `appearAnimation`  | `false`     | Fade the viewer in on each render when `animations` is enabled. Initial rendering remains immediate by default.                                            |
-| `toolbar`          | `true`      | Show the viewer header; secondary tools are configured separately.                                                                                         |
-| `credits`          | `true`      | Show attribution in the header.                                                                                                                            |
-| `displayContainer` | `true`      | Show the content panel frame and inner horizontal padding. `false` also hides status information.                                                          |
-| `statusBar`        | `true`      | Show counts and metadata when `displayContainer` is true. With `statusBar: false`, loading and empty results remain visible; errors always remain visible. |
-| `viewSelect`       | `false`     | Show segmented Unified / Side by side buttons.                                                                                                             |
-| `loadMore`         | `true`      | Load differences in batches; false displays every line.                                                                                                    |
-| `theme`            | Container   | Initial `"light"` or `"dark"` mode class.                                                                                                                  |
-| `palette`          | Container   | Initial `data-theme` palette, including custom CSS names.                                                                                                  |
-| `fontSize`         | Container   | Number in rem or a CSS size such as `"1.25em"` or `"20px"`; bounded to `0.5rem`-`3rem`.                                                                    |
-| `themeToggle`      | `true`      | Show the theme toggle.                                                                                                                                     |
-| `fontSizeControls` | `true`      | Show text-size controls.                                                                                                                                   |
-| `copyButton`       | `true`      | Show full source copy button.                                                                                                                              |
-| `controlsSize`     | `"regular"` | `"xs"` (0.5rem), `"small"` (0.7rem), `"regular"` (0.875rem), `"large"` (1rem), or `"xl"` (1.25rem); invalid values use `"regular"`.                        |
-| `controlsCompact`  | `true`      | Keep credits beside controls; `false` stacks them. Wraps as needed.                                                                                        |
-| `controlsPosition` | `"top"`     | Sticky `"top"` or `"bottom"` toolbar; invalid values use `"top"`.                                                                                          |
+| Option             | Default             | Behavior                                                                                                                                                   |
+| ------------------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `animations`       | `true`              | Animate controls, disclosures and theme backgrounds. Overrides the system motion preference.                                                               |
+| `appearAnimation`  | `false`             | Fade the viewer in on each render when `animations` is enabled. Initial rendering remains immediate by default.                                            |
+| `toolbar`          | `true`              | Show the viewer header; secondary tools are configured separately.                                                                                         |
+| `credits`          | `true`              | Show attribution in the header.                                                                                                                            |
+| `displayContainer` | `true`              | Show the content panel frame and inner horizontal padding. `false` also hides status information.                                                          |
+| `statusBar`        | `true`              | Show counts and metadata when `displayContainer` is true. With `statusBar: false`, loading and empty results remain visible; errors always remain visible. |
+| `viewSelect`       | `false`             | Show segmented Unified / Side by side buttons.                                                                                                             |
+| `loadMore`         | `true`              | Load differences in batches; false displays every line.                                                                                                    |
+| `theme`            | Container           | Initial `"light"` or `"dark"` mode class.                                                                                                                  |
+| `palette`          | Container or GitHub | Initial `data-theme` palette, including custom CSS names.                                                                                                  |
+| `fontSize`         | Container           | Number in rem or a CSS size such as `"1.25em"` or `"20px"`; bounded to `0.5rem`-`3rem`.                                                                    |
+| `themeToggle`      | `true`              | Show the theme toggle.                                                                                                                                     |
+| `fontSizeControls` | `true`              | Show text-size controls.                                                                                                                                   |
+| `copyButton`       | `true`              | Show full source copy button.                                                                                                                              |
+| `controlsSize`     | `"regular"`         | `"xs"` (0.5rem), `"small"` (0.7rem), `"regular"` (0.875rem), `"large"` (1rem), or `"xl"` (1.25rem); invalid values use `"regular"`.                        |
+| `controlsCompact`  | `true`              | Keep credits beside controls; `false` stacks them. Wraps as needed.                                                                                        |
+| `controlsPosition` | `"top"`             | Sticky `"top"` or `"bottom"` toolbar; invalid values use `"top"`.                                                                                          |
 
 The controller exposes `ready`, `setOptions(changes)`, and `destroy()`. `ready` resolves `true` after initial rendering, or `false` on a displayed data error or cancellation. Invalid targets/options can throw synchronously.
 
@@ -414,7 +414,7 @@ Controls use monospace by default; override `--by-view-controls-font` to change 
 
 ## Themes
 
-Use `theme` for light or dark mode and `palette` for the color scheme. Monokai, GitHub, Solarized and High Contrast are built in. Load [diff.themes.css](diff.themes.css) after the base stylesheet for the other palettes.
+Use `theme` for light or dark mode and `palette` for the color scheme. GitHub is the default palette. Monokai, Solarized and High Contrast are also built in. Load [diff.themes.css](diff.themes.css) after the base stylesheet for the other palettes.
 
 Options override container settings. Omit an option or pass `null` to keep its current value. Call `setOptions(changes)` on the returned viewer to apply settings immediately. Presentation changes preserve the displayed document. The text controls resize content in `0.125rem` steps. Content padding stays fixed. The document frame, toolbar, and status line keep their size. Reset restores the configured or inherited size. Numeric `fontSize` uses rem. CSS sizes such as `20px` also work within the `0.5rem` to `3rem` range. Invalid appearance values throw `RangeError` before replacing the document.
 
@@ -433,7 +433,7 @@ Use **Copy CSS** in the playground to export appearance settings. Set `--by-view
 
 ### Palette names
 
-`monokai`, `github`, `solarized`, `high-contrast`, `dracula`, `darcula`, `nord`, `catppuccin`, `catppuccin-frappe`, `catppuccin-macchiato`, `rose-pine`, `rose-pine-moon`, `gruvbox`, `gruvbox-material`, `tokyo-night`, `tokyo-storm`, `tokyo-moon`, `one`, `material`, `material-ocean`, `night-owl`, `synthwave`, `ayu`, `everforest`, `kanagawa`, `selenized`, `vscode`, `monokai-dimmed`, `discord`, `slack`, `bonyur`, `sakura`, `bubblegum`, `candy`, `rose-gold`, `lavender`, `cyberpunk`, `sunset`, `volcano`, `amber`, `terminal`, `paper`, `ink`, `ocean`, `forest`, `mint`, `ice`, `sepia`.
+`github`, `monokai`, `solarized`, `high-contrast`, `dracula`, `darcula`, `nord`, `catppuccin`, `catppuccin-frappe`, `catppuccin-macchiato`, `rose-pine`, `rose-pine-moon`, `gruvbox`, `gruvbox-material`, `tokyo-night`, `tokyo-storm`, `tokyo-moon`, `one`, `material`, `material-ocean`, `night-owl`, `synthwave`, `ayu`, `everforest`, `kanagawa`, `selenized`, `vscode`, `monokai-dimmed`, `discord`, `slack`, `bonyur`, `sakura`, `bubblegum`, `candy`, `rose-gold`, `lavender`, `cyberpunk`, `sunset`, `volcano`, `amber`, `terminal`, `paper`, `ink`, `ocean`, `forest`, `mint`, `ice`, `sepia`.
 
 High Contrast text colors target at least [7:1 contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html), with [3:1 contrast for control boundaries and focus cues](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Check contrast again when you override colors.
 
