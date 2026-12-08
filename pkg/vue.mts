@@ -22,13 +22,19 @@ const DIFFview: ViewComponent = defineComponent({
     const host = ref<HTMLDivElement>();
     let binding: Binding | undefined;
     let stop: (() => void) | undefined;
-    expose({ get instance() { return binding?.instance; } });
+    expose({
+      get instance() {
+        return binding?.instance;
+      }
+    });
     onMounted(() => {
       binding = bindView(host.value!, {
-        onReady: instance => emit("ready", instance),
-        onError: error => emit("error", error)
+        onReady: (instance) => emit("ready", instance),
+        onError: (error) => emit("error", error)
       });
-      stop = watchEffect(() => { void binding?.update(props.value, props.options); });
+      stop = watchEffect(() => {
+        void binding?.update(props.value, props.options);
+      });
     });
     onBeforeUnmount(() => {
       stop?.();
