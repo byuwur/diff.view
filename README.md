@@ -1,5 +1,12 @@
 # DIFF.view
 
+<!--
+  File: README.md
+  Desc: Introduces DIFF.view and documents its usage and setup.
+  Deps: None.
+  Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+-->
+
 Compare two strings in a unified or side-by-side view, with line numbers, word or character highlights, and exact source copying.
 
 ![DIFF.view preview](prev.jpg)

@@ -1,3 +1,10 @@
+/*
+ * File: pkg/index.mjs
+ * Desc: Exports the package entry points for ES module consumers.
+ * Deps: ../diff.js.
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+ */
+
 if (typeof window !== "undefined") await import("../diff.js");
 
 export const byDIFFviewer =
