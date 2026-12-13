@@ -1,6 +1,6 @@
 {
   "name": "@byuwur/diff.view",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Compare text side by side or in a unified diff, down to the word.",
   "keywords": [
     "diff-viewer",
