@@ -12,7 +12,7 @@
     <meta name="referrer" content="origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DIFF.view | Text differences, spot what changed.</title>
-    <meta name="description" content="Compare two texts with aligned side-by-side or unified diffs, line numbers, and whitespace options. A free JavaScript diff viewer by BONYUR." />
+    <meta name="description" content="Compare text side by side or in a unified diff, down to the word." />
     <meta name="author" content="Andrés Trujillo [Mateus] byUwUr" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#111" />
@@ -25,22 +25,22 @@
     <meta property="og:site_name" content="DIFF.view" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="DIFF.view | Text differences, spot what changed." />
-    <meta property="og:description" content="Compare two texts with aligned side-by-side or unified diffs, line numbers, and whitespace options. A free JavaScript diff viewer by BONYUR." />
+    <meta property="og:description" content="Compare text side by side or in a unified diff, down to the word." />
     <!-- <meta property="og:url" content="https://byuwur.github.io/diff.view/" /> -->
     <meta property="og:url" content="https://diff.byuwur.co/" />
     <!-- <meta property="og:image" content="https://byuwur.github.io/diff.view/prev.jpg" /> -->
     <meta property="og:image" content="https://diff.byuwur.co/prev.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1920" />
-    <meta property="og:image:height" content="1080" />
-    <meta property="og:image:alt" content="DIFF.view by BONYUR: Text differences playground, options, source editor, and live preview." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DIFF.view playground showing two text inputs and their highlighted changes." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@byUwUr" />
     <meta name="twitter:title" content="DIFF.view | Text differences, spot what changed." />
-    <meta name="twitter:description" content="Compare two texts with aligned side-by-side or unified diffs, line numbers, and whitespace options. A free JavaScript diff viewer by BONYUR." />
+    <meta name="twitter:description" content="Compare text side by side or in a unified diff, down to the word." />
     <!-- <meta name="twitter:image" content="https://byuwur.github.io/diff.view/prev.jpg" /> -->
     <meta name="twitter:image" content="https://diff.byuwur.co/prev.jpg" />
-    <meta name="twitter:image:alt" content="DIFF.view by BONYUR: Text differences playground, options, source editor, and live preview." />
+    <meta name="twitter:image:alt" content="DIFF.view playground showing two text inputs and their highlighted changes." />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/code.view@v2.5/code.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/shards.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/byuwur/spa.js@v22/css/bootstrap.min.css" />
@@ -97,9 +97,15 @@
     </header>
     <main class="site-width container-fluid">
       <section class="intro">
-        <p class="small font-monospace text-body-secondary mb-2">A small tool by <a class="link-body-emphasis link-offset-2" href="https://byuwur.co" target="_blank" rel="noopener">BONYUR @byUwUr</a></p>
-        <h1 class="mb-2">Text differences, <span>spot what changed.</span></h1>
-        <p class="text-body-secondary mb-0">Plain JavaScript. No dependencies. Open source. Free. Forever.</p>
+        <p class="small font-monospace text-body-secondary mb-2">
+          A small tool by
+          <a class="link-body-emphasis link-offset-2" href="https://byuwur.co" target="_blank" rel="noopener">BONYUR @byUwUr</a>
+        </p>
+        <h1 class="mb-2">
+          Text differences,
+          <span>spot what changed.</span>
+        </h1>
+        <p class="text-body-secondary mb-0">Compare text side by side or in a unified diff, down to the word.</p>
       </section>
       <section id="playground" aria-labelledby="playground-title" tabindex="-1">
         <div class="playground border">

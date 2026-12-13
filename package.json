@@ -1,7 +1,20 @@
 {
   "name": "@byuwur/diff.view",
   "version": "2.7.0",
-  "description": "Easily integrable DIFF Viewer component.",
+  "description": "Compare text side by side or in a unified diff, down to the word.",
+  "keywords": [
+    "diff-viewer",
+    "text-diff",
+    "word-diff",
+    "side-by-side",
+    "unified-diff",
+    "javascript",
+    "web-components",
+    "withastro",
+    "ui"
+  ],
+  "homepage": "https://diff.byuwur.co/",
+  "bugs": "https://github.com/byuwur/diff.view/issues",
   "license": "MIT",
   "author": "Andres Trujillo [Mateus] byUwUr",
   "repository": "git+https://github.com/byuwur/diff.view.git",

@@ -7,7 +7,9 @@
   Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
 -->
 
-Compare two strings in a unified or side-by-side view, with line numbers, word or character highlights, and exact source copying.
+Compare text side by side or in a unified diff, down to the word.
+
+[Live playground](https://diff.byuwur.co/) · [HTML quick start](#quick-start) · [npm and frameworks](#npm-and-frameworks)
 
 ![DIFF.view preview](prev.jpg)
 
@@ -32,7 +34,11 @@ Compare two strings in a unified or side-by-side view, with line numbers, word o
 <div id="viewer" data-theme="light"></div>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    byDIFFviewer(document.getElementById("viewer"), "before\n", "after\n", { view: "split" });
+    byDIFFviewer(document.getElementById("viewer"), "Release on Monday", "Release on Friday", {
+      view: "split",
+      viewSelect: true,
+      highlightWords: true
+    });
   });
 </script>
 ```
