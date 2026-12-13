@@ -772,6 +772,7 @@
       input.addEventListener("change", () => {
         if (!input.checked) return;
         view = value;
+        options.view = value;
         render();
       });
       choice.append(input, node("span", "", label));
