@@ -435,8 +435,8 @@
                         <fieldset id="ignoreWhitespace" class="mb-3" aria-describedby="ignoreWhitespace-help">
                           <legend class="small mb-2 form-label">Ignore whitespace</legend>
                           <div class="btn-group w-100" role="group" aria-label="Ignore whitespace">
-                            <input class="btn-check" id="ignoreWhitespace-0" name="ignoreWhitespace" type="radio" value="false" aria-label="Exact" checked="" />
-                            <label class="btn btn-sm flex-fill btn-outline-secondary fw-semibold" for="ignoreWhitespace-0" title="false">Exact</label>
+                            <input class="btn-check" id="ignoreWhitespace-0" name="ignoreWhitespace" type="radio" value="none" aria-label="Exact" checked="" />
+                            <label class="btn btn-sm flex-fill btn-outline-secondary fw-semibold" for="ignoreWhitespace-0" title="none">Exact</label>
                             <input class="btn-check" id="ignoreWhitespace-1" name="ignoreWhitespace" type="radio" value="trim" aria-label="Trim" />
                             <label class="btn btn-sm flex-fill btn-outline-secondary fw-semibold" for="ignoreWhitespace-1" title="trim">Trim</label>
                             <input class="btn-check" id="ignoreWhitespace-2" name="ignoreWhitespace" type="radio" value="all" aria-label="All" />
@@ -1311,6 +1311,7 @@ import "@byuwur/diff.view/style.css";
           return JSON.stringify(
             {
               ...previewAppearance(),
+              sourceType: "text",
               fontFamily: field("preview-font"),
               lineHeight: field("preview-leading") === null ? null : Number(field("preview-leading")),
               controlsFont: field("preview-controls-font") || "ui-monospace, monospace",
