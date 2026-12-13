@@ -333,7 +333,7 @@ const viewer = byDIFFviewer(target, "./old.txt", "./new.txt");
 await viewer.ready;
 ```
 
-Each side of a diff accepts either a file or literal text. Relative URLs resolve against the page. Cross-origin files require CORS. A failed or superseded load resolves `ready` to `false`.
+Each side of a diff accepts either a file or literal text. Relative URLs resolve against the page. Cross-origin files require CORS. A failed or superseded load resolves `ready` to `false`. Remote inputs are limited to 6 MiB each.
 
 Hover over the header’s **Copy** button to see **Copy New**. Hold Shift to switch to **Copy Old**. Clicking copies the full input for that side, including its original line endings, in either diff view.
 
