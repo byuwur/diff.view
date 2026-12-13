@@ -26,11 +26,11 @@ Compare text side by side or in a unified diff, down to the word.
 
 ## Quick start
 
-### <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" width="18" alt="" /> HTML
+### <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" width="18" alt="" /> HTML
 
 ```html
-<link href="https://cdn.jsdelivr.net/gh/byuwur/diff.view@latest/diff.min.css" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/gh/byuwur/diff.view@latest/diff.min.js" defer></script>
+<link href="https://cdn.jsdelivr.net/npm/@byuwur/diff.view@latest/diff.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@byuwur/diff.view@latest/diff.min.js" defer></script>
 <div id="viewer" data-theme="light"></div>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
@@ -43,7 +43,7 @@ Compare text side by side or in a unified diff, down to the word.
 </script>
 ```
 
-Pin a published tag in place of `@latest` for a fixed version.
+The CDN loads the latest npm release.
 
 ### Offline use and Content Security Policy
 
@@ -56,7 +56,7 @@ Allow the script and style origins in your CSP. Authorize inline initialization 
 Use plain JavaScript, a web component or an adapter for React, Vue, Svelte, Angular or Solid.
 
 ```sh
-npm install @byuwur/diff.view
+npm install @byuwur/diff.view@latest
 ```
 
 The examples import the base stylesheet. Add `@byuwur/diff.view/themes.css` for optional palettes. The package uses modern ES modules with top-level await. Mount it on the client. The browser uses the first loaded copy of this library’s classic global.
@@ -73,7 +73,7 @@ The examples import the base stylesheet. Add `@byuwur/diff.view/themes.css` for 
 Optional peers use minimum versions only. Check the table for Vue 3 compatibility. Solid 2.0.5 lacks the required exports. TypeScript consumers need a resolver that understands package exports and `.d.mts`. The early React, Vue and Solid boundaries were checked with TypeScript 4.7.4 and NodeNext resolution. Preact/compat, Next.js, Nuxt, SvelteKit and Astro are application recipes.
 
 <details>
-<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" width="18" alt="" /> Vanilla JS</summary>
+<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="18" alt="" /> Vanilla JS</summary>
 
 `src/main.js`
 
@@ -91,7 +91,7 @@ await view.ready;
 </details>
 
 <details>
-<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/react/react-original.svg" width="18" alt="" /> React</summary>
+<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="18" alt="" /> React</summary>
 
 `src/App.jsx`
 
@@ -109,7 +109,7 @@ export default function App() {
 </details>
 
 <details>
-<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/angular/angular-original.svg" width="18" alt="" /> Angular</summary>
+<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" width="18" alt="" /> Angular</summary>
 
 `src/main.ts`
 
@@ -135,7 +135,7 @@ bootstrapApplication(App).catch(console.error);
 </details>
 
 <details>
-<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/vuejs/vuejs-original.svg" width="18" alt="" /> Vue</summary>
+<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg" width="18" alt="" /> Vue</summary>
 
 `src/App.vue`
 
@@ -155,7 +155,7 @@ const value = { oldText: "before", newText: "after" };
 </details>
 
 <details>
-<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/svelte/svelte-original.svg" width="18" alt="" /> Svelte</summary>
+<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-original.svg" width="18" alt="" /> Svelte</summary>
 
 `src/App.svelte`
 
@@ -190,7 +190,7 @@ export default function App() {
 </details>
 
 <details>
-<summary><img src="https://cdn.jsdelivr.net/gh/preactjs/preact-www@f934b07c6929c03bc72701a9c141afdacfed481e/src/assets/app-icon.png" width="18" alt="" /> Preact</summary>
+<summary><img src="https://cdn.jsdelivr.net/gh/preactjs/preact-www@latest/src/assets/app-icon.png" width="18" alt="" /> Preact</summary>
 
 Use a Preact project with `@preact/preset-vite`, which aliases React to `preact/compat`.
 
@@ -232,7 +232,7 @@ export default function App() {
 </details>
 
 <details>
-<summary><img src="https://cdn.jsdelivr.net/gh/nuxt/nuxt.com@1f83e35d457732b156cc3be1a6f0c726c1496220/public/icon.png" width="18" alt="" /> Nuxt</summary>
+<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nuxtjs/nuxtjs-original.svg" width="18" alt="" /> Nuxt</summary>
 
 `app/app.vue`
 
@@ -252,7 +252,7 @@ const value = { oldText: "before", newText: "after" };
 </details>
 
 <details>
-<summary><img src="https://cdn.jsdelivr.net/gh/sveltejs/svelte.dev@7fb7bc77f670eab419ca992eccc2b8d7b01138f6/apps/svelte.dev/static/favicon.png" width="18" alt="" /> SvelteKit</summary>
+<summary><img src="https://cdn.jsdelivr.net/gh/sveltejs/svelte.dev@latest/apps/svelte.dev/static/favicon.png" width="18" alt="" /> SvelteKit</summary>
 
 `src/routes/+page.svelte`
 
@@ -292,7 +292,7 @@ import "@byuwur/diff.view/style.css";
 </details>
 
 <details>
-<summary><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@9e5e637a1951c1e27dd06ca7076fb28ced4e8f77/logo/logo_48x48.png" width="18" alt="" /> Web Components</summary>
+<summary><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@latest/logo/logo_48x48.png" width="18" alt="" /> Web Components</summary>
 
 The native HTML tag is `<by-diff-view>`. `defineElement()` registers it and returns its constructor.
 
