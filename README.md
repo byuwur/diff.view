@@ -59,7 +59,7 @@ Use plain JavaScript, a web component or an adapter for React, Vue, Svelte, Angu
 npm install @byuwur/diff.view@latest
 ```
 
-The examples import the base stylesheet. Add `@byuwur/diff.view/themes.css` for optional palettes. The package uses modern ES modules with top-level await. Mount it on the client. The browser uses the first loaded copy of this library’s classic global.
+The examples import the base stylesheet. Add `@byuwur/diff.view/themes.css` for optional palettes. The package uses modern ES modules with top-level await. Mount it on the client. The browser uses the first loaded copy of this library's classic global.
 
 | Entry                                 | Verified consumer versions                                               |
 | ------------------------------------- | ------------------------------------------------------------------------ |
@@ -341,9 +341,9 @@ await viewer.ready;
 
 Each side of a diff accepts either a file or literal text. Relative URLs resolve against the page. Cross-origin files require CORS. A failed or superseded load resolves `ready` to `false`. Remote inputs are limited to 6 MiB each.
 
-Hover over the header’s **Copy** button to see **Copy New**. Hold Shift to switch to **Copy Old**. Clicking copies the full input for that side, including its original line endings, in either diff view.
+Hover over the header's **Copy** button to see **Copy New**. Hold Shift to switch to **Copy Old**. Clicking copies the full input for that side, including its original line endings, in either diff view.
 
-Set either side’s label in the playground under **Rendering** or pass it to the viewer. The Copy button grows to fit the active label up to the available space or a 12em caption limit. Both column headings and the button show an ellipsis when needed. Hover to read the full label.
+Set either side's label in the playground under **Rendering** or pass it to the viewer. The Copy button grows to fit the active label up to the available space or a 12em caption limit. Both column headings and the button show an ellipsis when needed. Hover to read the full label.
 
 ```javascript
 const viewer = byDIFFviewer(target, before, after, { oldLabel: "Draft", newLabel: "Published" });
@@ -377,7 +377,7 @@ Inline comparisons run as replacement rows approach the viewport. Both views reu
 
 Use `--by-diff-add` and `--by-diff-remove` on `.byDIFFdocument` to customize change colors alongside the shared variables below.
 
-Line backgrounds use the palette’s green addition and red deletion colors at `--by-diff-line-opacity` (default `60%`). Changed characters or words use `--by-diff-inline-opacity` (default `30%`).
+Line backgrounds use the palette's green addition and red deletion colors at `--by-diff-line-opacity` (default `60%`). Changed characters or words use `--by-diff-inline-opacity` (default `30%`).
 
 ### Shared controls and lifecycle
 
@@ -439,7 +439,7 @@ Options override container settings. Omit an option or pass `null` to keep its c
 <div id="viewer" class="dark" data-theme="github"></div>
 ```
 
-Use **Copy CSS** in the playground to export appearance settings. Set `--by-view-document-bg` for the outer background and `--by-view-container-bg` for panels and controls. Define custom palette variables on the component’s mode class and `[data-theme]` selector. For example:
+Use **Copy CSS** in the playground to export appearance settings. Set `--by-view-document-bg` for the outer background and `--by-view-container-bg` for panels and controls. Define custom palette variables on the component's mode class and `[data-theme]` selector. For example:
 
 ```css
 .byDIFFdocument.dark[data-theme="my-ocean"] {
@@ -470,7 +470,7 @@ npm run release:test
 
 [CI](.github/workflows/rendering.yml) runs Chromium, Firefox and WebKit by default. Manual runs can target one browser.
 
-The [release workflow](.github/workflows/release.yml) tests the regular and minified ZIPs. Both contain the runtime files, README and license. The build manifest records the version and source commit. The local build writes `dist/assets/` and `dist/RELEASE_NOTES.md`. Use `--offline` for local minification. Publish by pushing a version tag matching the library’s `VERSION` (for example, `v2` for version 2).
+The [release workflow](.github/workflows/release.yml) tests the regular and minified ZIPs. Both contain the runtime files, README and license. The build manifest records the version and source commit. The local build writes `dist/assets/` and `dist/RELEASE_NOTES.md`. Use `--offline` for local minification. Publish by pushing a version tag matching the library's `VERSION` (for example, `v2` for version 2).
 
 Run `npm run verify:package` to pack, install and check this package in a fresh consumer. It prints the tested tarball path and SHA-512. For the first public npm release, verify that the tag and its commit on `main` both passed the release checks before running `npm publish <verified-tarball-path> --access public --ignore-scripts`. For subsequent releases, configure the npm trusted publisher for this repository, workflow `release.yml`, environment `npm`. A matching tag waits for the same commit to pass the release workflow on `main` before publishing the GitHub release and then the verified npm tarball. To retry an unpublished npm version, dispatch the workflow on that tag. The retry requires the same passing checks and a published GitHub release for that commit.
 
