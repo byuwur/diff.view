@@ -889,7 +889,7 @@
           if (lineNumbers) {
             row.append(node("td", "byDIFFnumber", edit.oldLine ?? ""), node("td", "byDIFFnumber", edit.newLine ?? ""));
           }
-          const marker = node("td", "byDIFFmarker", edit.type === "insert" ? "+" : edit.type === "delete" ? "−" : " ");
+          const marker = node("td", "byDIFFmarker", edit.type === "insert" ? "+" : edit.type === "delete" ? "-" : " ");
           marker.setAttribute("aria-label", edit.type);
           row.appendChild(marker);
           const code = node("td", "byDIFFcode");
