@@ -1244,7 +1244,7 @@ import "@byuwur/diff.view/style.css";
       "use strict";
 
       document.addEventListener("DOMContentLoaded", () => {
-        const endScript = "</" + "script>";
+        const END_SCRIPT = "</" + "script>";
         const controlTooltips = [];
         if (window.bootstrap?.Tooltip && typeof window.Popper?.createPopper === "function") {
           document.querySelectorAll('#viewer-options label[data-bs-toggle="tooltip"]').forEach((label) => {
@@ -1271,17 +1271,17 @@ import "@byuwur/diff.view/style.css";
         const error = document.getElementById("source-error");
         const status = document.getElementById("render-status");
         // prettier-ignore
-        const samples = {
+        const SAMPLES = {
           default: {"name": "Default showcase", "source": "A small document\nKeep this line\nOlder wording\nLast line\n", "second": "A small document\nAn added line\nKeep this line\nNewer wording\nLast lines\n"},
           insert: {"name": "Additions", "source": "First\nLast\n", "second": "First\nInserted\nLast\n"},
           whitespace: {"name": "Whitespace", "source": "  const value = 1;\n", "second": "const value = 1;\n"},
           newline: {"name": "Final newline", "source": "Same text", "second": "Same text\n"},
         };
-        source.value = samples.default.source;
-        second.value = samples.default.second;
+        source.value = SAMPLES.default.source;
+        second.value = SAMPLES.default.second;
         const initialSource = source.value;
         const initialSecond = second.value;
-        const defaults = {
+        const DEFAULTS = {
           toolbar: true,
           credits: true,
           fontSizeControls: true,
@@ -1435,7 +1435,7 @@ import "@byuwur/diff.view/style.css";
         border: 0;
       }
     </style>
-    ${`<script src="diff.js">${endScript}`}
+    ${`<script src="diff.js">${END_SCRIPT}`}
   </head>
   <body>
     <div id="viewer" data-theme="light"></div>
@@ -1575,7 +1575,7 @@ import "@byuwur/diff.view/style.css";
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DIFF.view</title>
     <link rel="stylesheet" href="${base}diff${min}.css">
-    ${`<script src="${base}diff${min}.js" defer>${endScript}`}
+    ${`<script src="${base}diff${min}.js" defer>${END_SCRIPT}`}
   </head>
   <body>
     <div id="viewer" data-theme="light"></div>
@@ -1585,10 +1585,10 @@ import "@byuwur/diff.view/style.css";
           document.getElementById("viewer"),
           ${jsString(initialSource)},
           ${jsString(initialSecond)},
-          ${JSON.stringify(defaults, null, 2).replaceAll("\n", "\n          ")}
+          ${JSON.stringify(DEFAULTS, null, 2).replaceAll("\n", "\n          ")}
         );
       });
-    ${endScript}`}
+    ${END_SCRIPT}`}
   </body>
 </html>`);
           document.getElementById("install-note").textContent = cdn ? "CDN updates may take time to reach caches." : "Place the HTML beside diff.js and diff.css.";
@@ -1684,7 +1684,7 @@ import "@byuwur/diff.view/style.css";
 
         document.querySelectorAll("[data-example]").forEach((button) =>
           button.addEventListener("click", () => {
-            const example = samples[button.dataset.example];
+            const example = SAMPLES[button.dataset.example];
             ++sourceVersion;
             source.value = example.source;
             second.value = example.second;
@@ -1785,13 +1785,13 @@ import "@byuwur/diff.view/style.css";
           const editor = document.getElementById("custom-theme-css");
           const themeStatus = document.getElementById("theme-status");
           const selector = `.by${name.toUpperCase()}document`;
-          const bg = "--by-view-document-bg";
+          const BACKGROUND_PROPERTY = "--by-view-document-bg";
           const ink = name === "md" ? "--by-md-text" : name === "json" ? "--by-json-text" : "--by-view-text";
-          const properties = ["font-family", "font-size", "line-height", "--by-view-controls-font", bg, "--by-view-container-bg", ink];
+          const PROPERTIES = ["font-family", "font-size", "line-height", "--by-view-controls-font", BACKGROUND_PROPERTY, "--by-view-container-bg", ink];
           const declarations = () => {
             const rules = fields.map((field, index) => {
               const value = field.id === "preview-controls-font" ? field.querySelector("input:checked").value : field.value;
-              return [properties[index], field.checkValidity() ? value : ""];
+              return [PROPERTIES[index], field.checkValidity() ? value : ""];
             });
             if (!["md", "json"].includes(name)) rules.push(["--by-view-content-font", rules[0][1]], ["--by-view-line-height", rules[2][1]]);
             return rules.filter(([property, value]) => property !== "font-size" && value);
@@ -1812,7 +1812,7 @@ import "@byuwur/diff.view/style.css";
                 document.body.appendChild(probe);
                 const style = document.defaultView.getComputedStyle(probe);
                 const rules = [...style]
-                  .filter((property) => property.startsWith("--by-") && property !== "--by-view-toggle-position" && !property.endsWith("-themes-loaded") && !/font|line-height/.test(property))
+                  .filter((property) => property.startsWith("--by-") && property !== "--by-view-toggle-position" && !property.endsWith("-themes-loaded") && !property.includes("font") && !property.includes("line-height"))
                   .sort()
                   .map((property) => `  ${property}: ${style.getPropertyValue(property).trim()};`)
                   .join("\n");
