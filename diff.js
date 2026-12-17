@@ -608,7 +608,7 @@
   // Align replacements within each change block without changing the public edit list.
   const pairChanges = (edits) => {
     const rows = [];
-    for (let index = 0; index < edits.length; ) {
+    for (let index = 0; index < edits.length;) {
       if (edits[index].type === "equal") {
         rows.push(edits[index++]);
         continue;
