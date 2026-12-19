@@ -3,7 +3,7 @@
  * File: diff.js
  * Desc: Standalone DIFF.view. No runtime dependencies.
  * Deps: None.
- * Copyright (c) 2026 Andres Trujillo [Mateus] byUwUr
+ * Copyright (c) 2026 Andrés Trujillo [Mateus] @byUwUr
  *
  * https://github.com/byuwur/diff.view
  * MIT License (see LICENSE).
