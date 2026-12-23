@@ -443,10 +443,12 @@
   function* compare(oldSource, newSource, options = {}) {
     const before = splitLines(oldSource),
       after = splitLines(newSource);
-    // Comparison keys may ignore whitespace; operation payloads keep both original line texts.
+    /** Normalize only the comparison key so each operation keeps the original line text. */
     const key = (line) => {
       const text = lineText(line);
-      return options.ignoreWhitespace === "all" ? text.replace(/\s/g, "") : options.ignoreWhitespace === "trim" ? text.trim() : text;
+      if (options.ignoreWhitespace === "all") return text.replace(/\s/g, "");
+      if (options.ignoreWhitespace === "trim") return text.trim();
+      return text;
     };
     const a = before.map(key),
       b = after.map(key);
@@ -635,19 +637,23 @@
         added = [];
       while (index < edits.length && edits[index].type !== "equal") {
         const edit = edits[index++];
-        (edit.type === "delete" ? removed : added).push(edit);
+        if (edit.type === "delete") removed.push(edit);
+        else added.push(edit);
       }
       for (let offset = 0; offset < Math.max(removed.length, added.length); offset++) {
         const old = removed[offset],
           next = added[offset];
+        let type = "change";
+        if (!old) type = "insert";
+        if (!next) type = "delete";
         const row = {
-          type: old && next ? "change" : old ? "delete" : "insert",
+          type,
           oldText: old?.oldText ?? null,
           oldLine: old?.oldLine ?? null,
           newText: next?.newText ?? null,
           newLine: next?.newLine ?? null
         };
-        if (old && next) old.pair = next.pair = row;
+        if (type === "change") old.pair = next.pair = row;
         rows.push(row);
       }
     }
@@ -910,7 +916,10 @@
           if (lineNumbers) {
             row.append(node("td", "byDIFFnumber", edit.oldLine ?? ""), node("td", "byDIFFnumber", edit.newLine ?? ""));
           }
-          const marker = node("td", "byDIFFmarker", edit.type === "insert" ? "+" : edit.type === "delete" ? "-" : " ");
+          let symbol = " ";
+          if (edit.type === "insert") symbol = "+";
+          if (edit.type === "delete") symbol = "-";
+          const marker = node("td", "byDIFFmarker", symbol);
           marker.setAttribute("aria-label", edit.type);
           row.appendChild(marker);
           const code = node("td", "byDIFFcode");
