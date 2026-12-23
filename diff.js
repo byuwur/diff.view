@@ -13,7 +13,7 @@
   if (global.byDIFFviewer?.initialized) return;
 
   // ===== METADATA =====
-  byDIFFviewer.VERSION = "2.8"; // 2026-12-11
+  byDIFFviewer.VERSION = "2.9"; // 2026-12-22
   // Mirrored helpers are checked by code.view/.github/scripts/check-family.mjs.
   const COMPONENT_NAME = "DIFF.view";
   const THEME_FILE = "diff";
